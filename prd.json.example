@@ -1,0 +1,116 @@
+{
+  "branchName": "feature/todo-api",
+  "description": "Simple Todo REST API with Express.js",
+  "userStories": [
+    {
+      "id": "US-001",
+      "title": "Initialize Node.js project",
+      "description": "As a developer, I need a properly configured Node.js project to build on.",
+      "acceptanceCriteria": [
+        "Run npm init -y to create package.json",
+        "Install express as dependency",
+        "Create src/ directory structure",
+        "Add start script to package.json"
+      ],
+      "priority": 1,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-002",
+      "title": "Create health check endpoint",
+      "description": "As an operator, I want a health endpoint to verify the service is running.",
+      "acceptanceCriteria": [
+        "Create src/app.js with Express server on port 3000",
+        "GET /health returns { status: 'ok' } with 200 status",
+        "Server starts without errors"
+      ],
+      "priority": 2,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-003",
+      "title": "Create in-memory todo storage",
+      "description": "As a developer, I need a storage module to persist todos in memory.",
+      "acceptanceCriteria": [
+        "Create src/store.js module",
+        "Export functions: getAll(), getById(id), create(todo), update(id, todo), remove(id)",
+        "Todos have: id, title, completed (boolean), createdAt",
+        "Auto-generate UUID for id"
+      ],
+      "priority": 3,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-004",
+      "title": "Create GET /todos endpoint",
+      "description": "As a user, I want to retrieve all my todos.",
+      "acceptanceCriteria": [
+        "GET /todos returns array of all todos",
+        "Returns empty array if no todos exist",
+        "Response status 200"
+      ],
+      "priority": 4,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-005",
+      "title": "Create POST /todos endpoint",
+      "description": "As a user, I want to create new todos.",
+      "acceptanceCriteria": [
+        "POST /todos with { title } creates new todo",
+        "Returns created todo with id and createdAt",
+        "Response status 201",
+        "Returns 400 if title is missing"
+      ],
+      "priority": 5,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-006",
+      "title": "Create PATCH /todos/:id endpoint",
+      "description": "As a user, I want to update my todos.",
+      "acceptanceCriteria": [
+        "PATCH /todos/:id updates todo fields",
+        "Can update title and/or completed",
+        "Returns updated todo",
+        "Returns 404 if todo not found"
+      ],
+      "priority": 6,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-007",
+      "title": "Create DELETE /todos/:id endpoint",
+      "description": "As a user, I want to delete todos I no longer need.",
+      "acceptanceCriteria": [
+        "DELETE /todos/:id removes the todo",
+        "Returns 204 No Content on success",
+        "Returns 404 if todo not found"
+      ],
+      "priority": 7,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-008",
+      "title": "Add Jest tests for all endpoints",
+      "description": "As a developer, I want tests to verify the API works correctly.",
+      "acceptanceCriteria": [
+        "Install jest and supertest as dev dependencies",
+        "Create tests/api.test.js",
+        "Test all CRUD operations",
+        "Test error cases (404, 400)",
+        "All tests pass"
+      ],
+      "priority": 8,
+      "passes": false,
+      "notes": ""
+    }
+  ]
+}
